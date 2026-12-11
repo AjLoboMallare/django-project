@@ -1,0 +1,26 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Login | PhilippineBankPortal{% endblock %}
+
+{% block content %}
+<div class="card auth-box">
+    <h1 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Login | PhilippineBankPortal</h1>
+    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Sign in to your account</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Sign In</button>
+    </form>
+
+    <p style="text-align: center; font-size: 0.875rem; color: #64748b; margin-top: 1.25rem;">
+        Don't have an account? <a href="{% url 'register' %}" style="color: #2563eb; text-decoration: none; font-weight: 600;">Register</a>
+    </p>
+</div>
+{% endblock %}
